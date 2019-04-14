@@ -10,7 +10,6 @@
 Inside the build folder you can find all the necassary parts for building this script
 * yin-yang.desktop file
 * icon.png
-* main.spec
 * yin-yang.yml
 * build.sh
 
