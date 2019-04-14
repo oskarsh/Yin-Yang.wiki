@@ -3,6 +3,7 @@
 * pip3
 * PyInstaller
 * source code
+* dpkg-deb
 
 ## Build it yourself!
 
