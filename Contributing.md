@@ -9,7 +9,7 @@ In order to get you started:
 * add switchToLight() and switchToDark() to your plugins source code
 * add the necassary logic for switching
 * add the plugin to the imports at src/yin-yang.py (from plugins import yourpluginname)
-* call the plugins in the functions switchToLight() and switchToDark() (yourpluginname.switchToLight())
+* call the plugins in the functions switch_to_light() and switch_to_dark() (yourpluginname.switch_to_light())
 
 I would like to switch to an automated plugin system that also supports sh scripts and which can be placed in your Home directory, but for now this is the way it is. 
  
