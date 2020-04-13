@@ -1,11 +1,13 @@
 ## What you need for Building
 * python3
-* pip3
+* pip3 
 * PyInstaller
 * source code
 * dpkg-deb
 
 ## Build it yourself!
+
+You will need the latest Pip Version currently pip 20.xx. If you have the 19.XX version installed some crucial build tools will fail to compile.
 
 Inside the build folder you can find all the necassary parts for building this script
 * yin-yang.desktop file
