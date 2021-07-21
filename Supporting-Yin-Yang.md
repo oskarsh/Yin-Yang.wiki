@@ -4,7 +4,7 @@ Please provide Info about
 * Operating System you are using
 * Distro/ Desktop you are running
 * the Expected behavior
-* what went 
+* what went wrong
 
 ### Create Yin-Yang wallpapers
 If you would like to contribute but are more into Designing Wallpapers you can help out by providing a Light and a Dark Wallpaper to get people started with the Dynamic Wallpaper Plugin which is enabled by default.
