@@ -1,57 +1,42 @@
-Please try to answer the following Questions, if you still not solved the Problem please write a GitHub Issue
+Please try to answer the following Questions.
 
 ### I cannot install yin-yang
-
-You can check if Yin-Yang installed correctly by typing yin-yang -gui into the terminal.
+You can check if Yin-Yang installed correctly by typing `yin-yang` into the terminal.
 
 ### First run, does not start
-
-Did you try to run the first time in console without Gui?
-
-Is the config and path created correctly? check ~/.config/yin_yang/yin_yang.json
+Is the config and path created correctly? Check _~/.config/yin_yang/yin_yang.json_.
 
 ### My Desktop Environment is not working
-
-check the .json file under
-
-~/.config/yin_yang/yin_yang.json
-
-if "desktop"="undefined" please replace "undefined" with either "kde" or "gtk"
-
+Check the config file under _~/.config/yin_yang/yin_yang.json_.
+If the key "desktop"="undefined", please replace "undefined" with either "kde" or "gtk".
 
 ## How do I disable the Sound?
+There will be a checkbox in the next version. For now, you can just set `soundEnabled` in the config file (again, under _~/.config/yin_yang/yin_yang.json_) to `false`.
 
-there will be a checkbox in the next version,
-workaround: when Yin-Yang is starting to make sounds just block it system wide from doing so again.
-
-
-### VSCode is not working
-
-There is a Bug in VSCode that on the first start without ever touching any settings there will none be created! Yin-Yang can not help. You can fix this by simply going into VSCode and set a theme manually. Afterwards yin-yang should work.
-
-
+### VS Code is not working
+It is likely that VS Code left a malformed config file behind that python can not read. Please check and correct, if necessary, your config file. It should be one of these files:
+- _~/.config/Code/User/settings.json_
+- _~/.config/VSCodium/User/settings.json_
+- _~/.config/Code - OSS/User/settings.json_
+- _~/.config/Code - Insiders/User/settings.json_
+Search for brackets that are not closed, missing commas or too many commas (i.g. on the last line followed by closing bracket).
 
 ## Atom is not working
+Try to change your theme manually then let Yin-Yang try it, sometimes settings must be created before Yin-Yang works. 
+You can check if _~/.atom/config.cson_ is created. If it is, please check if it contains a field starting with the theme.
 
-Try to change your theme manually then let Yin-Yang try, sometimes there must be settings created before Yin-Yang can get to work. 
+Check if you have correctly written the theme inside Yin-Yang, this is the most common issue.
 
-You can check if ~/.atom/config.cson is created and if it is please check if it contains a fields starting with theme
-
-Check if you correctly written the theme inside Yin-Yang this is the most common.
-
-If this is not working please file a bug report.
-
+If this is not working, please file a bug report.
 
 ### GTK3 is not working (KDE only)
+Basically the same with VS Code, you need to manually set a GTK Theme first in order for the settings to be created. Yin & Yang will do the rest.
 
-Basically the same with VSCode, you need to manually set a GTK Theme first in order for the settings to be created. Yin-Yang will do the rest.
-
-Did you wrote the Theme name correctly, you can check available themes under **Systemsettings › Application-Style › GNOME Application-Style(GTK) › Choose a GTK3-Design**. Inside the Dropdown menu you can see which themes are available. Only GTK3 themes are supported
+Have you written the theme name correctly? You can check available themes under **System settings › Application-Style › GNOME Application-Style(GTK) › Choose a GTK3-Design**. Inside the Dropdown menu, you can see which themes are available. Only GTK3 themes are supported.
 
 
 ### Wallpaper is not working
 
-Did you specified the correct images with .jpg or .png extension
+Have you specified the correct images with `.jpg` or `.png` extension?
 
-KDE ONLY: There could be a bug where the script which handles the wallpaper change does not get bundled correctly. 
-
+KDE ONLY: There could be a bug where the script which handles the wallpaper change does not get bundled correctly.
