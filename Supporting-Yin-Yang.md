@@ -1,13 +1,13 @@
 ### Bug hunting
-I cannot test every possible configuration or Distro. If something is not working and it seems like this is a Bug please use the [GitHub Issues](https://github.com/daehruoydeef/Yin-Yang/issues) and file a Issue. 
+I cannot test every possible configuration or Distro. If something is not working, and it seems like this is a bug, please use the [GitHub Issues](https://github.com/daehruoydeef/Yin-Yang/issues) and file an issue. 
 Please provide Info about
-* Operating System you are using
-* Distro/ Desktop you are running
-* the Expected behavior
-* what went wrong
+* The operating system you are using
+* Distro / desktop you are running
+* The expected behavior
+* What went wrong
 
 ### Create Yin-Yang wallpapers
-If you would like to contribute but are more into Designing Wallpapers you can help out by providing a Light and a Dark Wallpaper to get people started with the Dynamic Wallpaper Plugin which is enabled by default.
+If you would like to contribute, but are more into designing wallpapers, you can help out by providing a light and a dark Wallpaper to get people started with the dynamic wallpaper plugin.
 
-Yin-Yang can make use of Wallpaper that adapt to the Theme. 
-When using a Light theme most people want to use a lighter Wallpaper while on the dark side you want to use a Dark Wallpaper. Yin-Yang got your back and also provides Wallpapers for you to get started. Check out [this repository](https://github.com/daehruoydeef/Yin-Yang-Wallpapers)
+Yin & Yang can change wallpapers according to the theme.
+When using a light theme most people want to use a lighter wallpaper while on the dark side you want to use a dark wallpaper. Yin & Yang got your back and also provides wallpapers for you to get started. Check out [this repository](https://github.com/daehruoydeef/Yin-Yang-Wallpapers).
