@@ -61,7 +61,7 @@ For changing config files, there are some helper methods in `_plugin.py`:
 - `inplace_change()`, which replaces a given line by a new one
 - `get_stuff_in_dir()`, which returns all files or directories in a path
 
-For JSON files, I recommend the json module python provides.
+For JSON files, I recommend the [json module](https://docs.python.org/3/library/json.html) python provides, for config files similar to INI you should use the [config parser](https://docs.python.org/3/library/configparser.html) module.
 
 For dbus calls, you should use the [qt dbus module](https://doc.qt.io/qtforpython/PySide6/QtDBus/index.html) (the KDE version of the wallpaper plugin can help you get started).
 
