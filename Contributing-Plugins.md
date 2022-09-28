@@ -26,6 +26,7 @@ class MyPlugin(PluginCommandLine):
         self.theme_light = 'light theme'
         self.theme_dark = 'dark theme'
 ```
+> ⚠️ Note that by default, the availability is termined by calling `command[0] --help`. If that call fails, the application assumes that the plugin is not available and hides it from the GUI. You can override this behaviour if needed.
 - `PluginDesktopDependent`: A plugin that behaves differently on different desktops:
 ```python
 class MyPlugin(PluginDesktopDependent):
