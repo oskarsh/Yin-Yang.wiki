@@ -1,12 +1,10 @@
 If you want to join the growing list of contributors this is the place to start. Maybe you are missing some Plugins or catched a bug you would like to resolve on your own.
 
----
-If you haven't done this already, set up your project:
-* create a virtualenv with python (optional)
-* make sure you have PyQt5 and qtpy installed
-* clone the repository
-* cd into and run main.py to test if everything works
----
+> If you haven't done this already, set up your project:
+> * clone the repository
+> * create a virtualenv with python (optional)
+> * make sure you have all [requirements](https://github.com/oskarsh/Yin-Yang/blob/master/requirements.txt) installed
+> * since v3.1.0, you need systemd and the systemd-python package
 
 There are two ways to change the theme in an application:
 1. Developing a script that changes config files or runs a command (a plugin in Yin & Yang)
@@ -16,12 +14,39 @@ There are two ways to change the theme in an application:
 
 ## Plugins
 
-Plugins provide a way to directly change the theme by either running a command or
-change a value in a config file.
+Plugins provide a way to directly change the theme by either running a command or changing a config file.
 
 Each plugin is a class in `src/plugins` and extends the class `Plugin` in `_plugin.py`.
-Write your code to set any theme by overwriting the method `set_theme()`.
-Make sure that all preconditions are correct, e.g. you can use this code:
+There are some subclasses of the `Plugin` class that you should use if suitable:
+- `PluginCommandline`: A plugin which switches the theme through a terminal command:
+```python
+class MyPlugin(PluginCommandLine):
+    def __init__(self):
+        super().__init__(['terminal-command', '--set', '{theme}'])
+        self.theme_light = 'light theme'
+        self.theme_dark = 'dark theme'
+```
+- `PluginDesktopDependent`: A plugin that behaves differently on different desktops:
+```python
+class MyPlugin(PluginDesktopDependent):
+    def __init__(self, desktop: Desktop):
+        match desktop:
+            case Desktop.KDE:
+                super().__init__(_Kde())
+            case Desktop.GNOME:
+                super().__init__(_Gnome())
+            case _:
+                super().__init__(None)
+class _Kde(Plugin):
+    pass  # write a plugin for KDE here
+
+class _Gnome(Plugin):
+    pass  # write a plugin for Gnome here
+```
+- `ExternalPlugin`: Used for communicating with other scripts, for example browser plugins. Does nothing except present itself in the UI and provides a config.
+
+If none of the above subclasses seem suitable, subclass the `Plugin` class and write your code to set any theme by overwriting the method `set_theme()`.
+Make sure that all preconditions are correct, e.g.:
 
 ```python
 if not (self.available and self.enabled):
@@ -31,14 +56,16 @@ if not theme:
     raise ValueError(f'Theme \"{theme}\" is invalid')
 ```
 
-There are two subclasses of the `Plugin` class that you should use if suitable:
-- `PluginCommandline`: A plugin which switches the theme through a terminal command. See `kvantum.py`.
-- `PluginDesktopDependent`: A plugin that behaves differently on different desktops. See `wallpaper.py`.
+For changing config files, there are some helper methods in `_plugin.py`:
+- `inplace_change()`, which replaces a given line by a new one
+- `get_stuff_in_dir()`, which returns all files or directories in a path
 
-You also need to create an instance of your plugin in _/src/plugins/__init__.py_. Use the same structure as the other plugins.
-After that, you must create a section in the default config, optionally with a default theme that is available if the plugin is available. If there is no such default theme, use an empty string.
+For JSON files, I recommend the json module python provides.
 
-Finally, make sure that you test your plugin and that all unit tests run successfully.
+For dbus calls, you should use the [qt dbus module](https://doc.qt.io/qtforpython/PySide6/QtDBus/index.html) (the KDE version of the wallpaper plugin can help you get started).
+
+You also need to create an instance of your plugin in `/src/plugins/__init__.py`. Provide `desktop` if your plugin depends on the desktop.
+Finally, make sure your plugin works and all unit tests run successfully.
 
 
 ### GUI
@@ -59,24 +86,12 @@ Automatic tests check that your plugin has the expected behavior. However, to te
 2. Change the `False` in `tests/test_plugins.py: test_set_theme_works()` to `True`. Make sure you do not commit this change later.
 2. Run `tests/test_plugins.py`.
 
-Additionally, you can do the following:
-- use [assertions](https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement):
-  ```python
-  assert boolean_statement, 'Optional message if statement is false'
-  ```
-- use the python console
-- use the logger
-
-
 
 ## Communication
 
 If you need to update the theme from an external application, you can do the following:
 
-1. Add the following sections to the config file, where `<plugin>` is the name of your plugin:
-   - `<plugin>Enabled: bool`
-   - `<plugin>LightTheme: string`
-   - `<plugin>DarkTheme: string`
+1. Write a new yin-yang plugin and subclass `ExternalPlugin`.
 1. Call `communicate.py` as a process from your application.
 2. Write your application name into stdin of that process.
 3. Read the response from stdout. It should be a JSON object with the following data:
@@ -91,11 +106,9 @@ If you need to update the theme from an external application, you can do the fol
 } 
 ```
 
-- `enabled` is true if your plugin is enabled.
-  If not, the response only contains `enabled` and `dark_mode`
+- `enabled` is true if your plugin is enabled. If not, the response only contains `enabled` and `dark_mode`
 - `dark_mode` is true if the system is currently using a dark theme
-- `scheduled` is true if the theme changes automatically.
-  If not, the response does not contain the times section.
+- `scheduled` is true if the theme changes automatically. If not, the response does not contain the times section.
 - `themes` is a list of the preferred themes as strings.
 - `times` is a list of the times when the theme changes.
   These are Unix times in seconds since the epoch, and always "surround" the current time.
@@ -106,7 +119,7 @@ If you need to update the theme from an external application, you can do the fol
 ### Testing
 
 To test if `communicate.py` gives the desired output,
-got to the directory where you cloned this repo and open a terminal.
+go to the directory where you cloned this repo and open a terminal.
 The following is an example output for Firefox:
 
 ```
@@ -114,5 +127,4 @@ $ python
 > import communicate.py
 > communicate.send_config('firefox')
 {'enabled': True, 'dark_mode': True, 'scheduled': True, 'themes': ['firefox-compact-light@mozilla.org', 'firefox-compact-dark@mozilla.org'], 'times': [1620756000, 1620795600]}
-
 ```
