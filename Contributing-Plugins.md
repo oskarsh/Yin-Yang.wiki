@@ -66,7 +66,7 @@ For JSON files, I recommend the json module python provides.
 For dbus calls, you should use the [qt dbus module](https://doc.qt.io/qtforpython/PySide6/QtDBus/index.html) (the KDE version of the wallpaper plugin can help you get started).
 
 You also need to create an instance of your plugin in `/src/plugins/__init__.py`. Provide `desktop` if your plugin depends on the desktop.
-Finally, make sure your plugin works and all unit tests run successfully.
+Now update the version in the default property of the config class. Finally, make sure your plugin works and all unit tests run successfully.
 
 
 ### GUI
