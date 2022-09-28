@@ -20,7 +20,7 @@ Each plugin is a class in `src/plugins` and extends the class `Plugin` in `_plug
 There are some subclasses of the `Plugin` class that you should use if suitable:
 - `PluginCommandline`: A plugin which switches the theme through a terminal command:
 ```python
-class MyPlugin(PluginCommandLine):
+class MyPlugin(PluginCommandline):
     def __init__(self):
         super().__init__(['terminal-command', '--set', '{theme}'])
         self.theme_light = 'light theme'
