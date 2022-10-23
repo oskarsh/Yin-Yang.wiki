@@ -1,8 +1,8 @@
-## What you need
+## 📝 What you need
 - Qt Linguist
 - Cloned repository
 
-## Translation process
+## 💬 Translation process
 1. Run `./scripts/build_ui.sh` from the repo root.
 2. Copy the `pyside6-lupdate` command, and replace the `*` in `yin_yang.*.ts` with your country and language code, similar to the other files under `./resources/translations/`.
 3. Open the newly created file with Qt Linguist, it should be under `./resources/translations/`
