@@ -12,7 +12,7 @@ There are two ways to change the theme in an application:
 
 
 
-## Plugins
+## 🧩 Plugins
 
 Plugins provide a way to directly change the theme by either running a command or changing a config file.
 
@@ -88,7 +88,7 @@ Automatic tests check that your plugin has the expected behavior. However, to te
 2. Run `tests/test_plugins.py`.
 
 
-## Communication
+## 📣 Communication
 
 If you need to update the theme from an external application, you can do the following:
 
