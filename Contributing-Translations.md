@@ -3,12 +3,10 @@
 - Cloned repository
 
 ## Translation process
-0. Run the `build_ui.sh` script from the `scripts` directory.
-1. Copy a translation file under `./resources/translations` and rename it to your language and country code.
-2. Open your new file with Qt Linguist
-3. Go to Edit > Settings and change your target language and country
-4. Replace all translations with your translation
-5. Once you finished your translations, you can save the file and close Qt Linguist.
-6. Rerun `build_ui.sh` and run `main.py` to see if everything worked
-7. If you want, you can also translate the README.
-7. Create a new pull request
+1. Run `./scripts/build_ui.sh` from the repo root.
+2. Copy the `pyside6-lupdate` command, and replace the `*` in `yin_yang.*.ts` with your country and language code, similar to the other files under `./resources/translations/`.
+3. Open the newly created file with Qt Linguist, it should be under `./resources/translations/`
+4. Write your translation and save them.
+6. Run `./scripts/build_ui.sh` once again.
+
+You are finished! You can now test everything by running `python main.py` to see if everything worked. If you want, you can also translate the README. Finally, create a new pull request to the beta branch!
