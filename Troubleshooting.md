@@ -5,6 +5,7 @@
 - Take a look into the issues list if you can find your problem there. Notably:
   - VSCode creates a config file that Yin & Yang can't read
   - For Konsole, you need to create a new profile and set it as default
+  - Flatpak apps might need additional permissions. For example, Okular needs to own `org.kde.*` in the session bus.
 - Report that issue to us, so we can take a look at it
 
 </details>
