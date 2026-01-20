@@ -17,3 +17,16 @@ This happens when either:
 - The application is not detected, which means that the config files are installed in a directory unknown to Yin & Yang. Please open a new issue and tell us how you installed the app, so we can take a look at it.
 
 </details>
+
+
+<details><summary> <b>The Konsole Plugin does not work</b> </summary>
+
+```
+# create a directory here if there isn't one
+sudo mkdir /usr/share/konsole
+```
+
+Remember to create a fresh new profile and set it as the default one, then close and reopen Konsole. 
+Opening a new window isn't enough, **you will need to terminate any running processes** before plugin setup can be finalized.
+
+</details>
